@@ -5,6 +5,7 @@ package app
 import (
 	"freetier2api-plugin/internal/core"
 	"freetier2api-plugin/internal/vendors/autoclaw"
+	"freetier2api-plugin/internal/vendors/bohrium"
 	"freetier2api-plugin/internal/vendors/cline"
 	"freetier2api-plugin/internal/vendors/codearts"
 	"freetier2api-plugin/internal/vendors/minimaxcode"
@@ -19,6 +20,7 @@ import (
 func BuiltinFactories() []core.VendorFactory {
 	return []core.VendorFactory{
 		{Instances: autoclaw.Instances},
+		{Instances: bohrium.Instances},
 		{Instances: func(env core.Env) []core.Vendor { return cline.Instances(env) }},
 		{Instances: codearts.Instances},
 		{Instances: minimaxcode.Instances},

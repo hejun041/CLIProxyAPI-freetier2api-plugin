@@ -198,6 +198,7 @@ var layerRules = []layerRule{
 	{pkg: "tasks", forbidden: []string{"admin", "app", "vendors"}},
 	{pkg: "admin", forbidden: []string{"app"}},
 	{pkg: "vendors/autoclaw", allowlist: []string{"catalog", "core", "hostbridge", "logger"}},
+	{pkg: "vendors/bohrium", allowlist: []string{"catalog", "core", "hostbridge", "logger"}},
 	{pkg: "vendors/cline", allowlist: []string{"catalog", "core", "hostbridge", "logger"}},
 	{pkg: "vendors/codearts", allowlist: []string{"catalog", "core", "hostbridge", "logger"}},
 	{pkg: "vendors/minimaxcode", allowlist: []string{"catalog", "core", "hostbridge", "logger"}},

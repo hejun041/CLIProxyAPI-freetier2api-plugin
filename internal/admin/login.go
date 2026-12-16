@@ -113,9 +113,15 @@ func (s *Service) handleLoginSMSSend(req pluginapi.ManagementRequest) pluginapi.
 	if errSend != nil {
 		return JSONResponse(http.StatusOK, map[string]any{"ok": false, "message": errSend.Error()})
 	}
+	message := "验证码已发送，请查看手机短信"
+	if strings.HasPrefix(sessionKey, "manual:") {
+		// 玻尔等供应商发码必须在官网过图形验证码，插件只登记会话：
+		// 用户去官网获取验证码后回控制台填写，不要在官网完成登录。
+		message = "插件不发码：请打开玻尔官网登录页（platform.bohrium.com/login?business=Bohrium），输入手机号/邮箱并完成图形验证码获取验证码；不要在官网点登录，拿到验证码后回这里填写"
+	}
 	return JSONResponse(http.StatusOK, map[string]any{
 		"ok": true, "session_key": sessionKey,
-		"message": "验证码已发送，请查看手机短信",
+		"message": message,
 	})
 }
 

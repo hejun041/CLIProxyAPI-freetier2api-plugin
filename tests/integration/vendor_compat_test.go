@@ -11,7 +11,7 @@ import (
 	"freetier2api-plugin/internal/core"
 )
 
-// TestVendorRegistryCompatibility 锁定 15 个供应商实例的对外身份与顺序。
+// TestVendorRegistryCompatibility 锁定 16 个供应商实例的对外身份与顺序。
 func TestVendorRegistryCompatibility(t *testing.T) {
 	installFakeHost(t)
 	setupTestPlugin(t)
@@ -22,6 +22,7 @@ func TestVendorRegistryCompatibility(t *testing.T) {
 	}{
 		{"autoclawcn", "AutoClaw 国内版", "cn"},
 		{"autoclawglobal", "AutoClaw 国际版", "global"},
+		{"bohrium", "玻尔 Bohrium", "cn"},
 		{"cline", "Cline", ""},
 		{"codearts", "CodeArts", "cn"},
 		{"minimaxcodecn", "MiniMax Code 国内版", "cn"},
@@ -80,6 +81,7 @@ func TestVendorCapabilities(t *testing.T) {
 	cases := map[string]want{
 		"autoclawcn":        {credits: true, refresh: true, quota: true, checkin: true, models: true, merge: true, configure: true, authMode: "oauth"},
 		"autoclawglobal":    {credits: true, login: true, refresh: true, quota: true, checkin: true, models: true, merge: true, configure: true, authMode: "oauth"},
+		"bohrium":           {credits: true, refresh: true, quota: true, checkin: true, tasks: true, models: true, merge: true, configure: true, authMode: "apikey"},
 		"cline":             {credits: true, login: true, refresh: true, quota: true, merge: true, configure: true, authMode: "oauth"},
 		"codearts":          {credits: true, login: true, refresh: true, quota: true, checkin: true, models: true, merge: true, configure: true},
 		"minimaxcodecn":     {login: true, refresh: true, quota: true, checkin: true, models: true, merge: true, configure: true},
